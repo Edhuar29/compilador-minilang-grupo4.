@@ -1,7 +1,8 @@
 /* minilang.y · Analizador sintáctico de MiniLang (Bison). Construye el árbol sintáctico (ast.h).
+   Responsable principal: Samuel Esteban Robayo Morcillo (Grupo 4).
    AVANCE 1 (Semana 12): completen la gramática. Ya están hechas las declaraciones de tokens y de
    precedencia, el programa, la declaración de variables y la suma como modelo.
-   SEMANA 15: agreguen la recuperación de errores con el token error.
+   SEMANA 15: agreguen la recuperación de errores con el token error y la extensión del Grupo 4 (procedimientos).
    Use @1.first_line para la línea de una construcción (la línea de su primer símbolo). */
 %{
 #include <stdio.h>

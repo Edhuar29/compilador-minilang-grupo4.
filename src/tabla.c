@@ -1,4 +1,5 @@
 /* tabla.c · Tabla de símbolos: una pila de ámbitos; cada ámbito es una lista enlazada.
+   Responsable principal: Ariel Alejandro Soria Yanez (Grupo 4).
    AVANCE 2 (Semana 13). Completen las funciones marcadas con COMPLETAR (vean tabla.h). */
 #include <stdio.h>
 #include <stdlib.h>

@@ -1,4 +1,5 @@
 /* generador.c · Análisis semántico (tipos, declaraciones, ámbitos) y generación de código de tres direcciones.
+   Responsable principal: Ariel Alejandro Soria Yanez (Grupo 4).
    Es una traducción dirigida por la sintaxis: cada función es la regla semántica de una construcción.
      - expr(e) devuelve los atributos sintetizados de e: su tipo y la dirección (operando) que tiene su valor.
      - la tabla de símbolos (tabla.c) hace de atributo heredado: los ámbitos se abren y cierran con los bloques.

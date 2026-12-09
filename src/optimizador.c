@@ -1,4 +1,5 @@
 /* optimizador.c · Optimizaciones sobre el código de tres direcciones.
+   Responsable principal: Melany Belen Taco Peafiel (Grupo 4).
    1. Propagación de constantes y de copias dentro de cada bloque básico.
    2. Plegado de constantes (calcular en compilación las operaciones con operandos constantes)
       y simplificaciones algebraicas (x + 0, x * 1, x / 1, x - 0).
