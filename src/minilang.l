@@ -20,19 +20,24 @@ LETRA    [A-Za-z]
 
 "entero"                    { yylval.texto = copiar(yytext); return TIPO; }
 "real"                      { yylval.texto = copiar(yytext); return TIPO; }
+"cadena"                    { yylval.texto = copiar(yytext); return TIPO; }
+"logico"                    { yylval.texto = copiar(yytext); return TIPO; }
 "si"                        { return SI; }
 "sino"                      { return SINO; }
-    /* COMPLETAR: los tipos cadena y logico (token TIPO); mientras, imprimir;
-       verdadero y falso (token BOOL, con su texto en yylval.texto);
-       y las palabras reservadas de las extensiones: para, hacer, segun, caso, otro, procedimiento, retornar.
-       Todas las palabras reservadas deben ir ANTES de la regla de los identificadores. */
+"mientras"                  { return MIENTRAS; }
+"imprimir"                  { return IMPRIMIR; }
+"verdadero"                 { yylval.texto = copiar(yytext); return BOOL; }
+"falso"                     { yylval.texto = copiar(yytext); return BOOL; }
+    /* COMPLETAR (Estudiante 2): palabras reservadas de las extensiones:
+       para, hacer, segun, caso, otro, procedimiento, retornar.
+       Deben ir ANTES de la regla de los identificadores. */
 
 {LETRA}({LETRA}|{DIGITO}|_)*  { yylval.texto = copiar(yytext); return ID; }
 {DIGITO}+("."{DIGITO}+)?    { yylval.texto = copiar(yytext); return NUM; }
-    /* COMPLETAR: cadenas entre comillas dobles en una sola línea (token CAD, con las comillas en el texto)
+    /* COMPLETAR (Estudiante 3): cadenas entre comillas dobles en una sola línea (token CAD, con las comillas en el texto)
        y una cadena sin cerrar:  reportar("léxico", yylineno, "cadena sin cerrar"); */
 
-    /* COMPLETAR: los operadores de dos caracteres || && == != <= >= (tokens OR AND EQ NE LE GE)
+    /* COMPLETAR (Estudiante 4): los operadores de dos caracteres || && == != <= >= (tokens OR AND EQ NE LE GE)
        y los de un carácter  - + * / % < > = ! ( ) { } ; , [ ] :   (devuelvan yytext[0]) */
 
 .                           { reportar("léxico", yylineno, "carácter no válido '%s'", yytext); }
