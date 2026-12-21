@@ -12,7 +12,7 @@
 | :--- | :--- | :--- |
 | Danny Eduardo Anasi Nacimba | `Edhuar29` | Analizador léxico (`src/minilang.l`), repositorio, pruebas y comparación GCC/Clang |
 | Samuel Esteban Robayo Morcillo | `sam-moneyec` | Analizador sintáctico (`src/minilang.y`), AST y recuperación de errores |
-| Ariel Alejandro Soria Yanez | `sam-moneyec`| Tabla de símbolos (`src/tabla.c`), análisis semántico y generación TAC (`src/generador.c`) |
+| Ariel Alejandro Soria Yanez | `ArielSoria10`| Tabla de símbolos (`src/tabla.c`), análisis semántico y generación TAC (`src/generador.c`) |
 | Melany Belen Taco Peafiel | `Melabel31` | Optimizador de TAC (`src/optimizador.c`), mediciones y presentación |
 
 ---
