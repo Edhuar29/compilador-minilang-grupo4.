@@ -49,8 +49,7 @@ LETRA    [A-Za-z]
    \"[^\"\n\r]*\"              { yylval.texto = copiar(yytext); return CAD; } 
    \"[^\"\n\r]*                { reportar("léxico", yylineno, "cadena sin cerrar"); }
        
-
-   "||"                        { return OR; }
+"||"                        { return OR; }
 "&&"                        { return AND; }
 "=="                        { return EQ; }
 "!="                        { return NE; }

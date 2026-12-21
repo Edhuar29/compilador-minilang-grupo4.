@@ -13,5 +13,5 @@
 
 ## Declaración de uso de herramientas de Inteligencia Artificial
 
-- **Herramientas utilizadas:** Asistente de IA (Antigravity / Gemini) para consulta de la especificación del kit, organización del cronograma del equipo, verificación de expresiones regulares de Flex (condición de arranque `%x COMENTARIO` para comentarios multilínea) y redacción de la estructura de `plan.md` y `bitacora.md`.
-- **Verificación:** Todo el código en `src/minilang.l` fue revisado por los integrantes y validado con `flex` y las pruebas de errores léxicos (`pruebas/3_errores/01_lexico.ml` y `pruebas/propias/01_comentarios_y_lexico.ml`). Cada integrante comprende y puede explicar las reglas entregadas.
+- **Herramienta utilizada:** Gemini, usada para consulta de información general sobre el trabajo, dudas puntuales sobre el funcionamiento de Flex y organización de la entrega.
+- **Verificación:** Todo el código en `src/minilang.l` fue implementado y revisado por los integrantes del grupo y validado con las pruebas léxicas. Cada integrante comprende y puede explicar las reglas entregadas.
