@@ -36,9 +36,13 @@ LETRA    [A-Za-z]
 "imprimir"                  { return IMPRIMIR; }
 "verdadero"                 { yylval.texto = copiar(yytext); return BOOL; }
 "falso"                     { yylval.texto = copiar(yytext); return BOOL; }
-    /* COMPLETAR (Samuel Robayo - Integrante 2): palabras reservadas de las extensiones:
-       para, hacer, segun, caso, otro, procedimiento, retornar.
-       Deben ir ANTES de la regla de los identificadores. */
+"para"                      { return PARA; }
+"hacer"                     { return HACER; }
+"segun"                     { return SEGUN; }
+"caso"                      { return CASO; }
+"otro"                      { return OTRO; }
+"procedimiento"             { return PROCEDIMIENTO; }
+"retornar"                  { return RETORNAR; }
 
 {LETRA}({LETRA}|{DIGITO}|_)*  { yylval.texto = copiar(yytext); return ID; }
 {DIGITO}+("."{DIGITO}+)?    { yylval.texto = copiar(yytext); return NUM; }

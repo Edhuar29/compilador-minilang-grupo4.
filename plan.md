@@ -13,7 +13,7 @@
 | N.º | Apellidos y Nombres | Usuario GitHub | Rol principal |
 | :---: | :--- | :--- | :--- |
 | 1 | Danny Eduardo Anasi Nacimba | `Edhuar29` | Analizador léxico, repositorio, pruebas y comparación GCC/Clang |
-| 2 | Samuel Esteban Robayo Morcillo | *(COMPLETAR: Samuel Robayo)* | Analizador sintáctico, AST y recuperación de errores |
+| 2 | Samuel Esteban Robayo Morcillo | `sam-moneyec` | Analizador sintáctico, AST y recuperación de errores |
 | 3 | Ariel Alejandro Soria Yanez | *(COMPLETAR: Ariel Soria)* | Tabla de símbolos, análisis semántico y generación de TAC |
 | 4 | Melany Belen Taco Peafiel | *(COMPLETAR: Melany Taco)* | Optimizador de TAC, mediciones `--contar` y presentación |
 
