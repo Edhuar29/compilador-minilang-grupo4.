@@ -1,6 +1,6 @@
 /* minilang.l · Analizador léxico de MiniLang (Flex).
    Responsable principal: Danny Eduardo Anasi Nacimba (Grupo 4).
-   AVANCE 1 (Semana 11 · E1): espacios, comentarios (// y /* ... */), palabras reservadas,
+   AVANCE 1 (Semana 11 · E1): espacios, comentarios de línea y de bloque, palabras reservadas,
    identificadores, números, cadenas, operadores y reporte de errores léxicos.
    Cada token lleva su línea en yylloc (lo hace YY_USER_ACTION): no lo cambien. */
 %{

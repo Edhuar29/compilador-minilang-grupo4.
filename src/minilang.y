@@ -56,7 +56,8 @@ sentencias  : %empty                            { $$ = NULL; }
             | sentencias sentencia              { $$ = agregar($1, $2); }
             ;
 sentencia   : declaracion
-            /* COMPLETAR: asignación, si (con y sin sino), mientras, imprimir y la sentencia de su extensión.
+            | IMPRIMIR '(' expr ')' ';'         { $$ = nodo(N_IMPRIMIR, @1.first_line); $$->a = $3; }
+            /* COMPLETAR: asignación, si (con y sin sino), mientras, imprimir (lista de expresiones) y la sentencia de su extensión.
                SEMANA 15: recuperación de errores, por ejemplo  | error ';' { $$ = NULL; yyerrok; } */
             ;
 declaracion : TIPO ID ';'                       { $$ = nodo(N_DECL, @1.first_line); $$->texto = $1; $$->nombre = $2; }
