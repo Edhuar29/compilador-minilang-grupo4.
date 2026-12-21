@@ -49,8 +49,7 @@ LETRA    [A-Za-z]
     /* COMPLETAR (Ariel Soria - Integrante 3): cadenas entre comillas dobles en una sola línea (token CAD, con las comillas en el texto)
        y una cadena sin cerrar:  reportar("léxico", yylineno, "cadena sin cerrar"); */
        
-
-   "||"                        { return OR; }
+"||"                        { return OR; }
 "&&"                        { return AND; }
 "=="                        { return EQ; }
 "!="                        { return NE; }
