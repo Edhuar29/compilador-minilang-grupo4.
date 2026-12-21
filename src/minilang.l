@@ -48,9 +48,17 @@ LETRA    [A-Za-z]
 {DIGITO}+("."{DIGITO}+)?    { yylval.texto = copiar(yytext); return NUM; }
     /* COMPLETAR (Ariel Soria - Integrante 3): cadenas entre comillas dobles en una sola línea (token CAD, con las comillas en el texto)
        y una cadena sin cerrar:  reportar("léxico", yylineno, "cadena sin cerrar"); */
+       
 
-    /* COMPLETAR (Melany Taco - Integrante 4): los operadores de dos caracteres || && == != <= >= (tokens OR AND EQ NE LE GE)
-       y los de un carácter  - + * / % < > = ! ( ) { } ; , [ ] :   (devuelvan yytext[0]) */
+   "||"                        { return OR; }
+"&&"                        { return AND; }
+"=="                        { return EQ; }
+"!="                        { return NE; }
+"<="                        { return LE; }
+">="                        { return GE; }
+[-+*/%<>=!(){};,\[\]:]      { return yytext[0]; }
 
 .                           { reportar("léxico", yylineno, "carácter no válido '%s'", yytext); }
 %%
+
+
