@@ -4,10 +4,10 @@
 
 | Integrante | Trabajo realizado | Commits |
 | :--- | :--- | :--- |
-| **Danny Eduardo Anasi Nacimba** | Creación del repositorio privado e invitación al equipo y docente; carga de estructura base y `.gitignore`; palabras reservadas base (`cadena`, `logico`, `mientras`, `imprimir`, `verdadero`, `falso`); comentarios multilínea `/* ... */` y error de comentario sin cerrar en `src/minilang.l`; estructura inicial de `plan.md`, `bitacora.md`, `repositorio.txt` y prueba de comentarios multilínea. | `dcfd157`, `afa9fb8`, `3af1ddd`, *(commit actual)* |
-| **Samuel Esteban Robayo Morcillo** |Palabras reservadas de extensiones en src/minilang.l y confirmación en plan.md.| `5e67c6f` |
-| **Ariel Alejandro Soria Yanez** | *Reglas de cadenas (CAD) y error de cadena sin cerrar en src/minilang.l y confirmación en plan.md.* | `5e67c6f`|
-| **Melany Belen Taco Peafiel** | *(COMPLETAR: Melany Taco — operadores de 2 y 1 carácter en `src/minilang.l`, verificación de `01_lexico.ml` y confirmación de usuario GitHub en `plan.md`)* | *(pegar hash de commit)* |
+| **Danny Eduardo Anasi Nacimba** | Creación del repositorio privado e invitación al equipo y docente; carga de estructura base y `.gitignore`; palabras reservadas base (`cadena`, `logico`, `mientras`, `imprimir`, `verdadero`, `falso`); comentarios multilínea `/* ... */` y error de comentario sin cerrar en `src/minilang.l`; estructura de `plan.md`, `bitacora.md`, `README.md`, `repositorio.txt`, prueba de comentarios multilínea e integración final. | `dcfd157`, `afa9fb8`, `3af1ddd`, `97939cb`, `b3b8400`, `c2747b5` |
+| **Samuel Esteban Robayo Morcillo** | Palabras reservadas de extensiones en `src/minilang.l` y confirmación en `plan.md`. | `5e67c6f`, `098f70b` |
+| **Ariel Alejandro Soria Yanez** | Reglas de cadenas (`CAD`) y error de cadena sin cerrar en `src/minilang.l` y confirmación en `plan.md`. | `599ee87`, `86d173e`, `6f81c67` |
+| **Melany Belen Taco Peafiel** | Operadores de dos y un carácter en `src/minilang.l` y confirmación en `plan.md`. | `2cb391e`, `65a4087`, `39106fb`, `d914288` |
 
 ---
 
