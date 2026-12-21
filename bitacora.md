@@ -5,8 +5,8 @@
 | Integrante | Trabajo realizado | Commits |
 | :--- | :--- | :--- |
 | **Danny Eduardo Anasi Nacimba** | Creación del repositorio privado e invitación al equipo y docente; carga de estructura base y `.gitignore`; palabras reservadas base (`cadena`, `logico`, `mientras`, `imprimir`, `verdadero`, `falso`); comentarios multilínea `/* ... */` y error de comentario sin cerrar en `src/minilang.l`; estructura inicial de `plan.md`, `bitacora.md`, `repositorio.txt` y prueba de comentarios multilínea. | `dcfd157`, `afa9fb8`, `3af1ddd`, *(commit actual)* |
-| **Samuel Esteban Robayo Morcillo** |Palabras reservadas de extensiones en src/minilang.l y confirmación en plan.md.| *(pegar hash de commit)* |
-| **Ariel Alejandro Soria Yanez** | *(COMPLETAR: Ariel Soria — reglas de cadenas `CAD` y error `cadena sin cerrar` en `src/minilang.l` y confirmación de usuario GitHub en `plan.md`)* | *(pegar hash de commit)* |
+| **Samuel Esteban Robayo Morcillo** |Palabras reservadas de extensiones en src/minilang.l y confirmación en plan.md.| `5e67c6f` |
+| **Ariel Alejandro Soria Yanez** | *(COMPLETAR: Ariel Soria — reglas de cadenas `CAD` y error `cadena sin cerrar` en `src/minilang.l` y confirmación de usuario GitHub en `plan.md`)* | PEGAR AQUI HASH DE COMMIT |
 | **Melany Belen Taco Peafiel** | *(COMPLETAR: Melany Taco — operadores de 2 y 1 carácter en `src/minilang.l`, verificación de `01_lexico.ml` y confirmación de usuario GitHub en `plan.md`)* | *(pegar hash de commit)* |
 
 ---
