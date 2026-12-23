@@ -31,8 +31,7 @@ static Nodo *bin(char *op, Nodo *a, Nodo *b) { Nodo *n = nodo(N_BINARIO, a->line
 %token SI SINO MIENTRAS IMPRIMIR PARA HACER SEGUN CASO OTRO PROCEDIMIENTO RETORNAR
 %token OR AND EQ NE LE GE
 
-%type <nodo> programa elementos elemento sentencias sentencia declaracion expr
-/* COMPLETAR: agreguen aquí los no terminales que creen (asignacion, si, mientras, imprimir, bloque, …) */
+%type <nodo> programa elementos elemento sentencias sentencia declaracion asignacion sent_si sent_mientras sent_imprimir lista_expr bloque expr
 
 /* precedencia de menor a mayor (como en C) */
 %left OR
@@ -56,16 +55,29 @@ sentencias  : %empty                            { $$ = NULL; }
             | sentencias sentencia              { $$ = agregar($1, $2); }
             ;
 sentencia   : declaracion
+            /* COMPLETAR (Samuel Robayo - Integrante 2): | asignacion | sent_si | sent_mientras */
             | IMPRIMIR '(' expr ')' ';'         { $$ = nodo(N_IMPRIMIR, @1.first_line); $$->a = $3; }
-            /* COMPLETAR: asignación, si (con y sin sino), mientras, imprimir (lista de expresiones) y la sentencia de su extensión.
-               SEMANA 15: recuperación de errores, por ejemplo  | error ';' { $$ = NULL; yyerrok; } */
+            /* COMPLETAR (Melany Taco - Integrante 4): reemplazar la linea anterior por | sent_imprimir
+               y agregar  | error ';' { $$ = NULL; yyerrok; } */
             ;
 declaracion : TIPO ID ';'                       { $$ = nodo(N_DECL, @1.first_line); $$->texto = $1; $$->nombre = $2; }
             | TIPO ID '=' expr ';'              { $$ = nodo(N_DECL, @1.first_line); $$->texto = $1; $$->nombre = $2; $$->a = $4; }
             ;
+/* COMPLETAR (Samuel Robayo - Integrante 2): reglas de bloque, asignacion, sent_si y sent_mientras */
+/* COMPLETAR (Melany Taco - Integrante 4): reglas de sent_imprimir y lista_expr */
 expr        : expr '+' expr                     { $$ = bin("+", $1, $3); }
-            /* COMPLETAR: los demás operadores binarios, ! y el menos unario (%prec UMENOS), los paréntesis,
-               los identificadores y los literales CAD y BOOL. */
+            | expr '-' expr                     { $$ = bin("-", $1, $3); }
+            | expr '*' expr                     { $$ = bin("*", $1, $3); }
+            | expr '/' expr                     { $$ = bin("/", $1, $3); }
+            | expr '%' expr                     { $$ = bin("%", $1, $3); }
+            | expr '<' expr                     { $$ = bin("<", $1, $3); }
+            | expr '>' expr                     { $$ = bin(">", $1, $3); }
+            | expr LE expr                      { $$ = bin("<=", $1, $3); }
+            | expr GE expr                      { $$ = bin(">=", $1, $3); }
+            | expr EQ expr                      { $$ = bin("==", $1, $3); }
+            | expr NE expr                      { $$ = bin("!=", $1, $3); }
+            /* COMPLETAR (Ariel Soria - Integrante 3): expr AND expr, expr OR expr, '!' expr,
+               '-' expr %prec UMENOS, '(' expr ')', CAD y BOOL */
             | ID                                { $$ = nodo(N_ID, @1.first_line); $$->nombre = $1; }
             | NUM                               { $$ = hoja(N_NUM, $1, @1.first_line); }
             ;
