@@ -13,9 +13,9 @@
 
 | Integrante | Trabajo realizado | Commits |
 | :--- | :--- | :--- |
-| **Danny Eduardo Anasi Nacimba** | Declaración de no terminales `%type`, operadores aritméticos y relacionales (`-`, `*`, `/`, `%`, `<`, `>`, `<=`, `>=`, `==`, `!=`) en `src/minilang.y`, integración final y verificación de `avance1`. | `ab4a2b5` |
-| **Samuel Esteban Robayo Morcillo** | Reglas de `bloque`, `asignacion`, `sent_si` (con `sino` y `sino si`) y `sent_mientras` en `src/minilang.y`. | *(pendiente commit de Samuel)* |
-| **Ariel Alejandro Soria Yanez** | Operadores lógicos (`&&`, `||`), unarios (`!`, `-`), paréntesis y literales `CAD`/`BOOL` en `src/minilang.y`. | `20c7cfe`, `c7dcce7` |
+| **Danny Eduardo Anasi Nacimba** | Declaración de no terminales `%type`, operadores aritméticos y relacionales (`-`, `*`, `/`, `%`, `<`, `>`, `<=`, `>=`, `==`, `!=`) en `src/minilang.y`, resolución de conflictos, integración final y verificación de `avance1`. | `ab4a2b5`, `a8dbfa4` |
+| **Samuel Esteban Robayo Morcillo** | Sin commit en Semana 12 (sus reglas asignadas en `src/minilang.y` fueron subidas en apoyo por Ariel Soria). | — |
+| **Ariel Alejandro Soria Yanez** | Operadores lógicos (`&&`, `||`), unarios (`!`, `-`), paréntesis, literales `CAD`/`BOOL` y apoyo con las reglas de `bloque`, `asignacion`, `sent_si` y `sent_mientras` en `src/minilang.y`. | `20c7cfe`, `c7dcce7` |
 | **Melany Belen Taco Peafiel** | Reglas `sent_imprimir`, `lista_expr` y recuperación básica `error ';'` en `src/minilang.y`. | `c958c68`, `bfe4f57` |
 
 ---
