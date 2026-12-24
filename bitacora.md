@@ -13,14 +13,14 @@
 
 | Integrante | Trabajo realizado | Commits |
 | :--- | :--- | :--- |
-| **Danny Eduardo Anasi Nacimba** | Declaración de no terminales `%type` y operadores aritméticos y relacionales (`-`, `*`, `/`, `%`, `<`, `>`, `<=`, `>=`, `==`, `!=`) en `src/minilang.y`; estructura de Semana 12 en `bitacora.md`. | *(commit actual)* |
-| **Samuel Esteban Robayo Morcillo** | Reglas de bloque, asignacion, sent_si (con sino ysino si) y sent_mientras en `src/minilang.y`| *(pegar hash)* |
-| **Ariel Alejandro Soria Yanez** | Operadores lógicos (&&), unarios (!, -), paréntesis y literales CAD/BOOL en `src/minilang.y` | *(pegar hash)* |
-| **Melany Belen Taco Peafiel** | *(COMPLETAR: Melany Taco — `sent_imprimir`, `lista_expr`, recuperación básica `error ';'` y verificación `avance1`)* | *(pegar hash)* |
+| **Danny Eduardo Anasi Nacimba** | Declaración de no terminales `%type`, operadores aritméticos y relacionales (`-`, `*`, `/`, `%`, `<`, `>`, `<=`, `>=`, `==`, `!=`) en `src/minilang.y`, integración final y verificación de `avance1`. | `ab4a2b5` |
+| **Samuel Esteban Robayo Morcillo** | Reglas de `bloque`, `asignacion`, `sent_si` (con `sino` y `sino si`) y `sent_mientras` en `src/minilang.y`. | *(pendiente commit de Samuel)* |
+| **Ariel Alejandro Soria Yanez** | Operadores lógicos (`&&`, `||`), unarios (`!`, `-`), paréntesis y literales `CAD`/`BOOL` en `src/minilang.y`. | `20c7cfe`, `c7dcce7` |
+| **Melany Belen Taco Peafiel** | Reglas `sent_imprimir`, `lista_expr` y recuperación básica `error ';'` en `src/minilang.y`. | `c958c68`, `bfe4f57` |
 
 ---
 
 ## Declaración de uso de herramientas de Inteligencia Artificial
 
-- **Herramienta utilizada:** Gemini, usada para consulta de información general sobre el trabajo, dudas puntuales sobre el funcionamiento de Flex y organización de la entrega.
-- **Verificación:** Todo el código en `src/minilang.l` fue implementado y revisado por los integrantes del grupo y validado con las pruebas léxicas. Cada integrante comprende y puede explicar las reglas entregadas.
+- **Herramienta utilizada:** Gemini, usada para consulta de información general sobre el trabajo, dudas puntuales sobre el funcionamiento de Flex/Bison y organización de la entrega.
+- **Verificación:** Todo el código en `src/minilang.l` y `src/minilang.y` fue implementado y revisado por los integrantes del grupo y validado con `bison -Wall`, `-a` y `python3 probar.py avance1`. Cada integrante comprende y puede explicar las reglas entregadas.
