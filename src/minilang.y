@@ -55,7 +55,7 @@ sentencias  : %empty                            { $$ = NULL; }
             | sentencias sentencia              { $$ = agregar($1, $2); }
             ;
 sentencia   : declaracion
-            /* COMPLETAR (Samuel Robayo - Integrante 2): | asignacion | sent_si | sent_mientras */
+            | asignacion | sent_si | sent_mientras
             | IMPRIMIR '(' expr ')' ';'         { $$ = nodo(N_IMPRIMIR, @1.first_line); $$->a = $3; }
             /* COMPLETAR (Melany Taco - Integrante 4): reemplazar la linea anterior por | sent_imprimir
                y agregar  | error ';' { $$ = NULL; yyerrok; } */
@@ -63,7 +63,14 @@ sentencia   : declaracion
 declaracion : TIPO ID ';'                       { $$ = nodo(N_DECL, @1.first_line); $$->texto = $1; $$->nombre = $2; }
             | TIPO ID '=' expr ';'              { $$ = nodo(N_DECL, @1.first_line); $$->texto = $1; $$->nombre = $2; $$->a = $4; }
             ;
-/* COMPLETAR (Samuel Robayo - Integrante 2): reglas de bloque, asignacion, sent_si y sent_mientras */
+bloque : '{' sentencias '}' { $$ = nodo(N_BLOQUE, @1.first_line); 
+$$->a = $2; } ;
+asignacion : ID '=' expr ';' { $$ = nodo(N_ASIG, @1.first_line);$$->nombre = $1; $$->a = $3; } ;
+sent_si : SI '(' expr ')' bloque { $$ = nodo(N_SI, @1.first_line); $$->a = $3; $$->b = $5;
+ } | SI '(' expr ')' bloque SINO bloque { $$ = nodo(N_SI, @1.first_line);
+ $$->a = $3; $$->b = $5; $$->c = $7; } | SI '(' expr ')' bloque SINO sent_si { Nodo *b = nodo(N_BLOQUE, @7.first_line);
+ b->a = $7; $$ = nodo(N_SI, @1.first_line); $$->a = $3; $$->b = $5; $$->c = b;} ;
+ sent_mientras : MIENTRAS '(' expr ')' bloque { $$ = nodo(N_MIENTRAS, @1.first_line); $$->a = $3; $$->b = $5; };
 /* COMPLETAR (Melany Taco - Integrante 4): reglas de sent_imprimir y lista_expr */
 expr        : expr '+' expr                     { $$ = bin("+", $1, $3); }
             | expr '-' expr                     { $$ = bin("-", $1, $3); }
@@ -76,8 +83,13 @@ expr        : expr '+' expr                     { $$ = bin("+", $1, $3); }
             | expr GE expr                      { $$ = bin(">=", $1, $3); }
             | expr EQ expr                      { $$ = bin("==", $1, $3); }
             | expr NE expr                      { $$ = bin("!=", $1, $3); }
-            /* COMPLETAR (Ariel Soria - Integrante 3): expr AND expr, expr OR expr, '!' expr,
-               '-' expr %prec UMENOS, '(' expr ')', CAD y BOOL */
+            | expr AND expr { $$ = bin("&&", $1, $3); }
+            | expr OR expr { $$ = bin("||", $1, $3); }
+            | '!' expr { $$ = nodo(N_UNARIO, @1.first_line); $$->text o = "!"; $$->a = $2; }
+            | '-' expr %prec UMENOS { $$ = nodo(N_UNARIO, @1.first_line); $$->text o = "-"; $$->a = $2; }
+            | '(' expr ')' { $$ = $2; }
+            | CAD { $$ = hoja(N_CAD, $1, @1.first_line); }
+            | BOOL { $$ = hoja(N_BOOL, $1, @1.first_line); }
             | ID                                { $$ = nodo(N_ID, @1.first_line); $$->nombre = $1; }
             | NUM                               { $$ = hoja(N_NUM, $1, @1.first_line); }
             ;
