@@ -56,15 +56,18 @@ sentencias  : %empty                            { $$ = NULL; }
             ;
 sentencia   : declaracion
             /* COMPLETAR (Samuel Robayo - Integrante 2): | asignacion | sent_si | sent_mientras */
-            | IMPRIMIR '(' expr ')' ';'         { $$ = nodo(N_IMPRIMIR, @1.first_line); $$->a = $3; }
-            /* COMPLETAR (Melany Taco - Integrante 4): reemplazar la linea anterior por | sent_imprimir
-               y agregar  | error ';' { $$ = NULL; yyerrok; } */
+            | sent_imprimir
+            | error ';'                         { $$ = NULL; yyerrok; }
             ;
 declaracion : TIPO ID ';'                       { $$ = nodo(N_DECL, @1.first_line); $$->texto = $1; $$->nombre = $2; }
             | TIPO ID '=' expr ';'              { $$ = nodo(N_DECL, @1.first_line); $$->texto = $1; $$->nombre = $2; $$->a = $4; }
             ;
 /* COMPLETAR (Samuel Robayo - Integrante 2): reglas de bloque, asignacion, sent_si y sent_mientras */
-/* COMPLETAR (Melany Taco - Integrante 4): reglas de sent_imprimir y lista_expr */
+sent_imprimir : IMPRIMIR '(' lista_expr ')' ';' { $$ = nodo(N_IMPRIMIR, @1.first_line); $$->a = $3; }
+              ;
+lista_expr  : expr                              { $$ = $1; }
+            | lista_expr ',' expr               { $$ = agregar($1, $3); }
+            ;
 expr        : expr '+' expr                     { $$ = bin("+", $1, $3); }
             | expr '-' expr                     { $$ = bin("-", $1, $3); }
             | expr '*' expr                     { $$ = bin("*", $1, $3); }
