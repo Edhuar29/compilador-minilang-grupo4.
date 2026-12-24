@@ -55,14 +55,21 @@ sentencias  : %empty                            { $$ = NULL; }
             | sentencias sentencia              { $$ = agregar($1, $2); }
             ;
 sentencia   : declaracion
+<<<<<<< HEAD
             | asignacion | sent_si | sent_mientras
             | IMPRIMIR '(' expr ')' ';'         { $$ = nodo(N_IMPRIMIR, @1.first_line); $$->a = $3; }
             /* COMPLETAR (Melany Taco - Integrante 4): reemplazar la linea anterior por | sent_imprimir
                y agregar  | error ';' { $$ = NULL; yyerrok; } */
+=======
+            /* COMPLETAR (Samuel Robayo - Integrante 2): | asignacion | sent_si | sent_mientras */
+            | sent_imprimir
+            | error ';'                         { $$ = NULL; yyerrok; }
+>>>>>>> bfe4f579b3d5e24323f204553648b72d4c8714a8
             ;
 declaracion : TIPO ID ';'                       { $$ = nodo(N_DECL, @1.first_line); $$->texto = $1; $$->nombre = $2; }
             | TIPO ID '=' expr ';'              { $$ = nodo(N_DECL, @1.first_line); $$->texto = $1; $$->nombre = $2; $$->a = $4; }
             ;
+<<<<<<< HEAD
 bloque : '{' sentencias '}' { $$ = nodo(N_BLOQUE, @1.first_line); 
 $$->a = $2; } ;
 asignacion : ID '=' expr ';' { $$ = nodo(N_ASIG, @1.first_line);$$->nombre = $1; $$->a = $3; } ;
@@ -72,6 +79,14 @@ sent_si : SI '(' expr ')' bloque { $$ = nodo(N_SI, @1.first_line); $$->a = $3; $
  b->a = $7; $$ = nodo(N_SI, @1.first_line); $$->a = $3; $$->b = $5; $$->c = b;} ;
  sent_mientras : MIENTRAS '(' expr ')' bloque { $$ = nodo(N_MIENTRAS, @1.first_line); $$->a = $3; $$->b = $5; };
 /* COMPLETAR (Melany Taco - Integrante 4): reglas de sent_imprimir y lista_expr */
+=======
+/* COMPLETAR (Samuel Robayo - Integrante 2): reglas de bloque, asignacion, sent_si y sent_mientras */
+sent_imprimir : IMPRIMIR '(' lista_expr ')' ';' { $$ = nodo(N_IMPRIMIR, @1.first_line); $$->a = $3; }
+              ;
+lista_expr  : expr                              { $$ = $1; }
+            | lista_expr ',' expr               { $$ = agregar($1, $3); }
+            ;
+>>>>>>> bfe4f579b3d5e24323f204553648b72d4c8714a8
 expr        : expr '+' expr                     { $$ = bin("+", $1, $3); }
             | expr '-' expr                     { $$ = bin("-", $1, $3); }
             | expr '*' expr                     { $$ = bin("*", $1, $3); }
