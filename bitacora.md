@@ -23,4 +23,4 @@
 ## Declaración de uso de herramientas de Inteligencia Artificial
 
 - **Herramienta utilizada:** Gemini, usada para consulta de información general sobre el trabajo, dudas puntuales sobre el funcionamiento de Flex/Bison y organización de la entrega.
-- **Verificación:** Todo el código en `src/minilang.l` y `src/minilang.y` fue implementado y revisado por los integrantes del grupo y validado con `bison -Wall`, `-a` y `python3 probar.py avance1`. Cada integrante comprende y puede explicar las reglas entregadas.
+- **Verificación:** Todo el código en `src/minilang.l` y `src/minilang.y` fue implementado y revisado por los integrantes del grupo y validado con `bison -Wall`, `-a` y `python3 probar.py avance1`.
