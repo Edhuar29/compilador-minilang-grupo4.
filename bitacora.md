@@ -16,7 +16,7 @@
 | **Danny Eduardo Anasi Nacimba** | Declaración de no terminales `%type` y operadores aritméticos y relacionales (`-`, `*`, `/`, `%`, `<`, `>`, `<=`, `>=`, `==`, `!=`) en `src/minilang.y`; estructura de Semana 12 en `bitacora.md`. | *(commit actual)* |
 | **Samuel Esteban Robayo Morcillo** | *(COMPLETAR: Samuel Robayo — reglas de `bloque`, `asignacion`, `sent_si` y `sent_mientras` en `src/minilang.y`)* | *(pegar hash)* |
 | **Ariel Alejandro Soria Yanez** | *(COMPLETAR: Ariel Soria — operadores lógicos, unarios, paréntesis y literales `CAD`/`BOOL` en `src/minilang.y`)* | *(pegar hash)* |
-| **Melany Belen Taco Peafiel** | *(COMPLETAR: Melany Taco — `sent_imprimir`, `lista_expr`, recuperación básica `error ';'` y verificación `avance1`)* | *(pegar hash)* |
+| **Melany Belen Taco Peafiel** | Reglas `sent_imprimir`, `lista_expr` y recuperación básica `error ';'` en `src/minilang.y`. | `c958c68` |
 
 ---
 
